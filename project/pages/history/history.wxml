@@ -1,0 +1,100 @@
+<!-- 历史记录页 -->
+<view class="history-container">
+  <!-- 固定表头区域 -->
+  <view class="fixed-header">
+    <!-- 搜索栏 -->
+    <view class="search-header">
+      <view class="search-bar">
+        <!-- 日期选择器 -->
+        <picker mode="date" 
+                value="{{selectedDate}}" 
+                bindchange="onDateChange"
+                start="2020-01-01" 
+                end="2030-12-31">
+          <view class="search-item">
+            <text class="search-icon">📅</text>
+            <text class="search-text">日期</text>
+          </view>
+        </picker>
+        
+        <!-- 风险等级选择器 -->
+        <picker mode="selector" 
+                range="{{riskLevelOptions}}" 
+                value="{{selectedRiskIndex}}"
+                bindchange="onRiskLevelChange">
+          <view class="search-item risk-item {{selectedRiskClass}}">
+            <text class="search-icon">{{selectedRiskIcon}}</text>
+            <text class="search-text">风险</text>
+          </view>
+        </picker>
+        
+        <!-- 搜索按钮 -->
+        <button class="search-item search-btn" bindtap="performSearch">
+          <text class="search-icon">🔍</text>
+          <text class="search-text">搜索</text>
+        </button>
+        
+        <!-- 重置按钮 -->
+        <button class="search-item reset-btn" bindtap="resetRecords">
+          <text class="search-icon">🔄</text>
+          <text class="search-text">重置</text>
+        </button>
+      </view>
+    </view>
+
+  </view>
+
+  <!-- 记录列表 -->
+  <scroll-view class="records-list" scroll-y="true">
+    <view class="record-item" wx:for="{{filteredRecords}}" wx:key="id" bindtap="viewRecord" data-id="{{item.id}}">
+      <view class="record-header">
+        <view class="record-time">
+          <text class="time-text">{{item.time}}</text>
+          <text class="date-text">{{item.date}}</text>
+        </view>
+        <view class="risk-badge {{item.riskLevel}}">
+          <text class="risk-icon">{{item.riskIcon}}</text>
+          <text class="risk-text">{{item.riskText}}</text>
+        </view>
+      </view>
+      
+      <view class="record-content">
+        <view class="location-info">
+          <text class="location-icon">📍</text>
+          <text class="location-text">{{item.location}}</text>
+        </view>
+        
+        <view class="weather-info">
+          <text class="weather-icon">{{item.weatherIcon}}</text>
+          <text class="weather-text">{{item.weather}}</text>
+        </view>
+        
+        <view class="score-info">
+          <text class="score-label">风险评分</text>
+          <text class="score-value">{{item.score}}</text>
+        </view>
+      </view>
+      
+      <view class="record-footer">
+        <view class="severity-info">
+          <text class="severity-icon">{{item.severityIcon}}</text>
+          <text class="severity-text">{{item.severity}}</text>
+        </view>
+        
+        <view class="action-buttons">
+          <button class="delete-btn" bindtap="deleteRecord" data-id="{{item.id}}">
+            <text class="delete-icon">🗑️</text>
+          </button>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{filteredRecords.length === 0}}">
+      <text class="empty-icon">📊</text>
+      <text class="empty-text">暂无检测记录</text>
+      <text class="empty-subtitle">开始您的第一次风险检测吧</text>
+      <button class="btn-primary" bindtap="startDetection">开始检测</button>
+    </view>
+  </scroll-view>
+</view>

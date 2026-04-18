@@ -1,0 +1,388 @@
+/* 历史记录页样式 */
+.history-container {
+  min-height: 100vh;
+  background: var(--background-color);
+}
+
+
+/* 固定表头区域 */
+.fixed-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* 搜索栏 */
+.search-header {
+  padding: 16px 16px 12px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.search-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  min-height: 28px;
+}
+
+/* 左侧选择器组 - 日期和风险 */
+.search-bar > picker:first-child .search-item,
+.search-bar > picker:nth-child(2) .search-item {
+  flex: 1;
+  max-width: 120px;
+}
+
+/* 搜索按钮 */
+.search-bar > button:nth-child(3) {
+  flex: 0 0 auto;
+  width: 60px;
+  margin-left: auto;
+}
+
+/* 重置按钮 - 紧挨着搜索按钮 */
+.search-bar > button:nth-child(4) {
+  flex: 0 0 auto;
+  width: 60px;
+  margin-left: 8px;
+}
+
+.search-item:active {
+  background: #e2e8f0;
+  transform: scale(0.98);
+}
+
+.search-item.search-btn {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  box-shadow: 0 2px 4px rgba(14, 165, 233, 0.3);
+}
+
+.search-item.search-btn:active {
+  background: var(--primary-dark);
+  transform: scale(0.98);
+}
+
+.search-item.reset-btn {
+  background: #6b7280;
+  border-color: #6b7280;
+  box-shadow: 0 2px 4px rgba(107, 114, 128, 0.3);
+}
+
+.search-item.reset-btn:active {
+  background: #4b5563;
+  transform: scale(0.98);
+}
+
+.search-icon {
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.search-text {
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.search-item.search-btn .search-text,
+.search-item.reset-btn .search-text {
+  color: white;
+}
+
+/* 风险等级样式 */
+.risk-item.risk-low {
+  border-color: #10b981;
+  background: #f0fdf4;
+}
+
+.risk-item.risk-low .search-icon {
+  color: #10b981;
+}
+
+.risk-item.risk-medium {
+  border-color: #f59e0b;
+  background: #fffbeb;
+}
+
+.risk-item.risk-medium .search-icon {
+  color: #f59e0b;
+}
+
+.risk-item.risk-high {
+  border-color: #ef4444;
+  background: #fef2f2;
+}
+
+.risk-item.risk-high .search-icon {
+  color: #ef4444;
+}
+
+/* 记录列表 */
+.records-list {
+  flex: 1;
+  padding: 16px 16px 20px 0px;
+  margin-top: 60px; /* 为固定表头预留空间 */
+}
+
+.record-item {
+  background: white;
+  border-radius: var(--border-radius);
+  padding: 12px;
+  margin-bottom: 8px;
+  box-shadow: var(--shadow);
+  border: 1px solid #f1f5f9;
+  transition: all 0.3s ease;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.record-item:active {
+  transform: scale(0.98);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.record-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.record-time {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.time-text {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.date-text {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.risk-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.risk-badge.low {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--success-color);
+}
+
+.risk-badge.medium {
+  background: rgba(245, 158, 11, 0.1);
+  color: var(--warning-color);
+}
+
+.risk-badge.high {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--danger-color);
+}
+
+.risk-icon {
+  font-size: 14px;
+}
+
+.record-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 8px 0;
+  border-top: 1px solid #f1f5f9;
+  border-bottom: 1px solid #f1f5f9;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.location-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.location-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.location-text {
+  font-size: 14px;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+  min-width: 0;
+}
+
+.weather-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.weather-icon {
+  font-size: 16px;
+}
+
+.weather-text {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.score-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.score-label {
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+
+.score-value {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.record-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.severity-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.severity-icon {
+  font-size: 16px;
+}
+
+.severity-text {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.delete-btn {
+  width: 36px;
+  height: 36px;
+  background: #fef2f2;
+  border: 2px solid #fecaca;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  transition: all 0.3s ease;
+}
+
+.delete-btn:active {
+  background: #fee2e2;
+  border-color: #fca5a5;
+  transform: scale(0.95);
+}
+
+.delete-icon {
+  font-size: 18px;
+  color: #ef4444;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.empty-icon {
+  font-size: 64px;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.empty-text {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.empty-subtitle {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+.empty-state button {
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* 响应式设计 */
+@media (max-width: 375px) {
+  .record-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  
+  .weather-info {
+    margin: 0;
+  }
+  
+  .score-info {
+    align-self: flex-end;
+  }
+}
+

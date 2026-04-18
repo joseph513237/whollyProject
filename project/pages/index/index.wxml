@@ -1,0 +1,124 @@
+<view class="home-container">
+
+  <view class="header">
+    <view class="header-content">
+      <text class="app-title">作业区追尾事故预警</text>
+      <view class="help-icon" bindtap="goHelp">
+        <text class="iconfont icon-help">❓</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="map-section">
+    <view class="map-container">
+      <map
+        id="riskMap"
+        class="risk-map"
+        longitude="{{longitude}}"
+        latitude="{{latitude}}"
+        scale="{{scale}}"
+        markers="{{markers}}"
+        show-location="{{true}}"
+        bindregionchange="onMapRegionChange"
+        bindtap="onMapTap">
+      </map>
+
+      <view class="map-overlay">
+        <view class="weather-info">
+          <text class="weather-icon">{{weatherIcon}}</text>
+          <text class="weather-text">{{weatherText}}</text>
+          <text class="temperature">{{temperature}}°C</text>
+        </view>
+
+        <view class="traffic-info">
+          <text class="traffic-icon">🚦</text>
+          <text class="traffic-status {{trafficStatusClass}}">{{trafficStatus}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="road-info-card">
+      <view class="road-info-header">
+        <text class="road-name">{{currentRoad}}</text>
+        <view class="road-status {{roadStatusClass}}">
+          <text class="status-icon">{{roadStatusIcon}}</text>
+          <text class="status-text">{{roadStatusText}}</text>
+        </view>
+      </view>
+
+      <view class="road-details">
+        <view class="detail-item">
+          <text class="detail-icon">🌡️</text>
+          <text class="detail-label">天气</text>
+          <text class="detail-value">{{weatherText}}</text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-icon">🚗</text>
+          <text class="detail-label">交通</text>
+          <text class="detail-value">{{trafficStatus}}</text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-icon">🛣️</text>
+          <text class="detail-label">路况</text>
+          <text class="detail-value">{{roadCondition}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="action-section">
+    <button class="start-detection-btn" bindtap="startRiskDetection">
+      <text class="btn-icon">🛡️</text>
+      <text class="btn-text">开始风险检测</text>
+    </button>
+
+    <view class="quick-actions">
+      <button class="quick-btn test-weather-btn" bindtap="testWeatherQuery" disabled="{{isTestingWeather}}">
+        <text class="quick-icon">🌤️</text>
+        <text class="quick-text">{{isTestingWeather ? '查询中...' : '测试天气'}}</text>
+      </button>
+      <button class="quick-btn" bindtap="goHistory">
+        <text class="quick-icon">📊</text>
+        <text class="quick-text">历史记录</text>
+      </button>
+      <button class="quick-btn" bindtap="goSettings">
+        <text class="quick-icon">⚙️</text>
+        <text class="quick-text">设置</text>
+      </button>
+      <button class="quick-btn" bindtap="logout">
+        <text class="quick-icon">🚪</text>
+        <text class="quick-text">退出</text>
+      </button>
+    </view>
+  </view>
+
+  <view class="weather-test-result" wx:if="{{weatherTestResult}}">
+    <view class="test-result-card">
+      <view class="test-result-header">
+        <text class="test-result-title">{{weatherTestResult.success ? '✅ 查询成功' : '❌ 查询失败'}}</text>
+        <view class="close-btn" bindtap="closeTestResult">×</view>
+      </view>
+
+      <view class="test-result-content" wx:if="{{weatherTestResult.success}}">
+        <view class="test-result-item">
+          <text class="test-label">天气：</text>
+          <text class="test-value">{{weatherTestResult.weather}}</text>
+        </view>
+        <view class="test-result-item">
+          <text class="test-label">位置：</text>
+          <text class="test-value">{{weatherTestResult.location.latitude}}, {{weatherTestResult.location.longitude}}</text>
+        </view>
+      </view>
+      <view class="test-result-content" wx:else>
+        <view class="test-result-item">
+          <text class="test-label">错误：</text>
+          <text class="test-value error">{{weatherTestResult.error}}</text>
+        </view>
+      </view>
+      <view class="test-result-hint">
+        <text class="hint-text">查询时间: {{weatherTestResult.timestamp}}</text>
+      </view>
+    </view>
+  </view>
+
+</view>

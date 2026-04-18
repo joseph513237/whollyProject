@@ -1,0 +1,75 @@
+<view class="container" wx:if="{{!loading}}">
+
+  <view class="result-card {{riskClass}}">
+    <view class="card-header">
+      <text class="timestamp">{{prediction.fullTime}}</text>
+      <text class="badge">AI 预测</text>
+    </view>
+
+    <view class="main-result">
+      <view class="icon-box">{{riskIcon}}</view>
+      <view class="text-box">
+        <text class="label">风险等级</text>
+        <text class="value">{{prediction.riskName}}</text>
+      </view>
+    </view>
+
+    <view class="confidence-bar">
+      <view class="bar-bg">
+        <view class="bar-fill" style="width: {{prediction.confidence * 100}}%; background: {{riskColor}}"></view>
+      </view>
+      <text class="conf-text">AI 置信度: {{prediction.confidenceStr}}%</text>
+    </view>
+  </view>
+
+  <view class="detail-card" wx:if="{{prediction.probs}}">
+    <view class="card-title">📊 事故严重程度概率分布</view>
+
+    <view class="prob-row">
+      <text class="prob-label">重伤/死亡</text>
+      <progress percent="{{prediction.probs.severe * 100}}" stroke-width="6"
+                activeColor="#fa5151" backgroundColor="#ffebe8" border-radius="4" />
+      <text class="prob-val">{{prediction.probs.severeStr}}%</text>
+    </view>
+
+    <view class="prob-row">
+      <text class="prob-label">轻微受伤</text>
+      <progress percent="{{prediction.probs.minor * 100}}" stroke-width="6"
+                activeColor="#ffba00" backgroundColor="#fff6e0" border-radius="4" />
+      <text class="prob-val">{{prediction.probs.minorStr}}%</text>
+    </view>
+
+    <view class="prob-row">
+      <text class="prob-label">安全无伤</text>
+      <progress percent="{{prediction.probs.no_injury * 100}}" stroke-width="6"
+                activeColor="#07c160" backgroundColor="#e6f9f0" border-radius="4" />
+      <text class="prob-val">{{prediction.probs.noInjuryStr}}%</text>
+    </view>
+  </view>
+
+  <view class="detail-card">
+    <view class="card-title">💡 针对性安全建议</view>
+    <view class="suggestion-list">
+      <block wx:for="{{suggestions}}" wx:key="index">
+        <view class="suggestion-item">
+          <text class="s-icon">{{item.icon}}</text>
+          <text class="s-text">{{item.text}}</text>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <view class="detail-card">
+    <view class="card-title">📝 评估环境快照</view>
+    <view class="tags">
+      <text class="tag">{{inputSnapshot.autoData.weather}}</text>
+      <text class="tag">{{inputSnapshot.autoData.daylight ? '白天' : '夜间'}}</text>
+    </view>
+  </view>
+
+  <view class="footer">
+    <button class="btn-outline" bindtap="rePredict">重新评估</button>
+    <button class="btn-primary" bindtap="goHome">返回首页</button>
+  </view>
+
+</view>

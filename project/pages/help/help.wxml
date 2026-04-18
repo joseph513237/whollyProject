@@ -1,0 +1,213 @@
+<!-- 帮助说明页 - 作业区追尾事故严重程度预警助手 -->
+<view class="help-container">
+  <!-- 帮助内容 -->
+  <scroll-view class="help-content" scroll-y="true">
+    
+    <!-- 系统原理介绍 -->
+    <view class="help-card">
+      <view class="card-header">
+        <text class="card-icon">🤖</text>
+        <text class="card-title">系统原理</text>
+      </view>
+      <view class="card-content">
+        <text class="description">
+          本系统采用先进的AI人工智能技术，结合实时交通数据、天气信息、历史事故数据等多维度信息，
+          通过机器学习算法对道路事故风险进行智能预测和评估。
+        </text>
+        <view class="feature-list">
+          <view class="feature-item">
+            <text class="feature-icon">📊</text>
+            <text class="feature-text">大数据分析</text>
+          </view>
+          <view class="feature-item">
+            <text class="feature-icon">🧠</text>
+            <text class="feature-text">机器学习</text>
+          </view>
+          <view class="feature-item">
+            <text class="feature-icon">⚡</text>
+            <text class="feature-text">实时计算</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 功能使用指南 -->
+    <view class="help-card">
+      <view class="card-header">
+        <text class="card-icon">📱</text>
+        <text class="card-title">功能使用</text>
+      </view>
+      <view class="card-content">
+        <view class="guide-step">
+          <view class="step-number">1</view>
+          <view class="step-content">
+            <text class="step-title">开始检测</text>
+            <text class="step-desc">在首页点击"开始风险检测"按钮</text>
+          </view>
+        </view>
+        <view class="guide-step">
+          <view class="step-number">2</view>
+          <view class="step-content">
+            <text class="step-title">填写信息</text>
+            <text class="step-desc">如实填写驾驶员、车辆和环境信息</text>
+          </view>
+        </view>
+        <view class="guide-step">
+          <view class="step-number">3</view>
+          <view class="step-content">
+            <text class="step-title">查看结果</text>
+            <text class="step-desc">获取AI分析的风险评估报告</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 风险等级说明 -->
+    <view class="help-card">
+      <view class="card-header">
+        <text class="card-icon">⚠️</text>
+        <text class="card-title">风险等级说明</text>
+      </view>
+      <view class="card-content">
+        <view class="risk-level-item">
+          <view class="risk-indicator low"></view>
+          <view class="risk-info">
+            <text class="risk-title">低风险 (0-40分)</text>
+            <text class="risk-desc">道路条件良好，可以安全驾驶</text>
+            <text class="risk-suggestion">建议：保持正常驾驶即可</text>
+          </view>
+        </view>
+        <view class="risk-level-item">
+          <view class="risk-indicator medium"></view>
+          <view class="risk-info">
+            <text class="risk-title">中风险 (41-70分)</text>
+            <text class="risk-desc">存在一定风险因素，需要提高警惕</text>
+            <text class="risk-suggestion">建议：减速慢行，保持安全距离</text>
+          </view>
+        </view>
+        <view class="risk-level-item">
+          <view class="risk-indicator high"></view>
+          <view class="risk-info">
+            <text class="risk-title">高风险 (71-100分)</text>
+            <text class="risk-desc">风险较高，建议避免或谨慎驾驶</text>
+            <text class="risk-suggestion">建议：选择其他路线或推迟出行</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 影响因素说明 -->
+    <view class="help-card">
+      <view class="card-header">
+        <text class="card-icon">📈</text>
+        <text class="card-title">影响因素</text>
+      </view>
+      <view class="card-content">
+        <view class="factor-category">
+          <text class="category-title">驾驶员因素</text>
+          <view class="factor-list">
+            <text class="factor-item">• 年龄和驾龄</text>
+            <text class="factor-item">• 性别差异</text>
+            <text class="factor-item">• 疲劳状态</text>
+          </view>
+        </view>
+        <view class="factor-category">
+          <text class="category-title">车辆因素</text>
+          <view class="factor-list">
+            <text class="factor-item">• 车型和车况</text>
+            <text class="factor-item">• 安全带使用</text>
+            <text class="factor-item">• 载重情况</text>
+          </view>
+        </view>
+        <view class="factor-category">
+          <text class="category-title">环境因素</text>
+          <view class="factor-list">
+            <text class="factor-item">• 天气状况</text>
+            <text class="factor-item">• 路面条件</text>
+            <text class="factor-item">• 能见度</text>
+            <text class="factor-item">• 交通流量</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 安全建议 -->
+    <view class="help-card">
+      <view class="card-header">
+        <text class="card-icon">💡</text>
+        <text class="card-title">安全驾驶建议</text>
+      </view>
+      <view class="card-content">
+        <view class="suggestion-item">
+          <text class="suggestion-icon">🚗</text>
+          <text class="suggestion-text">保持安全车距，避免跟车过近</text>
+        </view>
+        <view class="suggestion-item">
+          <text class="suggestion-icon">👀</text>
+          <text class="suggestion-text">提高注意力，观察路况变化</text>
+        </view>
+        <view class="suggestion-item">
+          <text class="suggestion-icon">⏰</text>
+          <text class="suggestion-text">避免疲劳驾驶，适当休息</text>
+        </view>
+        <view class="suggestion-item">
+          <text class="suggestion-icon">📱</text>
+          <text class="suggestion-text">驾驶时避免使用手机</text>
+        </view>
+        <view class="suggestion-item">
+          <text class="suggestion-icon">🔒</text>
+          <text class="suggestion-text">系好安全带，确保安全</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 免责声明 -->
+    <view class="disclaimer-card">
+      <view class="disclaimer-header">
+        <text class="disclaimer-icon">⚠️</text>
+        <text class="disclaimer-title">重要声明</text>
+      </view>
+      <view class="disclaimer-content">
+        <text class="disclaimer-text">
+          本系统提供的风险评估结果仅供参考，不能替代驾驶员的实际判断和决策。
+          请根据实际情况谨慎驾驶，遵守交通法规，确保行车安全。
+        </text>
+        <text class="disclaimer-text">
+          系统预测结果基于历史数据和算法模型，实际风险可能存在差异，
+          请以实际情况为准，本系统不承担任何责任。
+        </text>
+      </view>
+    </view>
+
+    <!-- 联系我们 -->
+    <view class="help-card">
+      <view class="card-header">
+        <text class="card-icon">📞</text>
+        <text class="card-title">联系我们</text>
+      </view>
+      <view class="card-content">
+        <view class="contact-item">
+          <text class="contact-icon">📧</text>
+          <view class="contact-info">
+            <text class="contact-label">邮箱</text>
+            <text class="contact-value">support@roadsafety.ai</text>
+          </view>
+        </view>
+        <view class="contact-item">
+          <text class="contact-icon">📱</text>
+          <view class="contact-info">
+            <text class="contact-label">客服热线</text>
+            <text class="contact-value" bindtap="callService">400-888-9999</text>
+          </view>
+        </view>
+        <view class="contact-item">
+          <text class="contact-icon">⏰</text>
+          <view class="contact-info">
+            <text class="contact-label">服务时间</text>
+            <text class="contact-value">9:00-21:00（全年无休）</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

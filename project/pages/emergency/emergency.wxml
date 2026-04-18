@@ -1,0 +1,100 @@
+<view class="emergency-container">
+  <!-- 顶部导航 -->
+  <view class="header">
+    <text class="back-btn" bindtap="goBack">← 返回</text>
+    <text class="header-title">快速报警</text>
+  </view>
+
+  <!-- 紧急情况提示 -->
+  <view class="emergency-alert">
+    <view class="alert-icon">🚨</view>
+    <view class="alert-text">AI智能分析将为您提供最佳救援方案</view>
+  </view>
+
+  <!-- 当前位置信息 -->
+  <view class="location-section">
+    <view class="section-title">📍 当前位置</view>
+    <view class="location-card">
+      <view class="location-info">
+        <text class="location-text">{{locationInfo.address || '正在获取位置...'}}</text>
+        <text class="location-coords">经度：{{locationInfo.longitude}} 纬度：{{locationInfo.latitude}}</text>
+      </view>
+      <button class="refresh-location-btn" bindtap="refreshLocation">刷新位置</button>
+    </view>
+  </view>
+
+  <!-- 司机信息 -->
+  <view class="driver-section">
+    <view class="section-title">👤 司机情况</view>
+    <view class="driver-form">
+      <view class="form-group">
+        <text class="form-label">性别</text>
+        <view class="radio-group">
+          <label class="radio-item">
+            <radio value="male" checked="{{driverInfo.gender === 'male'}}" bindchange="onGenderChange" />
+            <text class="radio-text">男</text>
+          </label>
+          <label class="radio-item">
+            <radio value="female" checked="{{driverInfo.gender === 'female'}}" bindchange="onGenderChange" />
+            <text class="radio-text">女</text>
+          </label>
+        </view>
+      </view>
+      
+      <view class="form-group">
+        <text class="form-label">年龄</text>
+        <picker mode="selector" range="{{ageRange}}" value="{{ageIndex}}" bindchange="onAgeChange">
+          <view class="picker-display">{{ageRange[ageIndex] || '请选择年龄'}}</view>
+        </picker>
+      </view>
+    </view>
+  </view>
+
+  <!-- 事故基本信息 -->
+  <view class="accident-section">
+    <view class="section-title">🚗 事故信息</view>
+    <view class="accident-form">
+      <view class="form-group">
+        <text class="form-label">事故类型</text>
+        <picker mode="selector" range="{{accidentTypes}}" value="{{accidentTypeIndex}}" bindchange="onAccidentTypeChange">
+          <view class="picker-display">{{accidentTypes[accidentTypeIndex] || '请选择事故类型'}}</view>
+        </picker>
+      </view>
+      
+      <view class="form-group">
+        <text class="form-label">受伤情况</text>
+        <picker mode="selector" range="{{injuryLevels}}" value="{{injuryLevelIndex}}" bindchange="onInjuryLevelChange">
+          <view class="picker-display">{{injuryLevels[injuryLevelIndex] || '请选择受伤情况'}}</view>
+        </picker>
+      </view>
+      
+      <view class="form-group">
+        <text class="form-label">车辆情况</text>
+        <picker mode="selector" range="{{vehicleStatus}}" value="{{vehicleStatusIndex}}" bindchange="onVehicleStatusChange">
+          <view class="picker-display">{{vehicleStatus[vehicleStatusIndex] || '请选择车辆情况'}}</view>
+        </picker>
+      </view>
+      
+      <view class="form-group">
+        <text class="form-label">现场情况描述</text>
+        <textarea class="description-input" placeholder="请简要描述现场情况（可选）" value="{{description}}" bindinput="onDescriptionInput" maxlength="200"></textarea>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快速报警按钮 -->
+  <view class="alert-section">
+    <button class="emergency-alert-btn" bindtap="submitEmergencyAlert" disabled="{{!canSubmit}}">
+      <text class="alert-btn-icon">🚨</text>
+      <text class="alert-btn-text">快速报警</text>
+    </button>
+    <view class="alert-tips">
+      <text class="tip-text">系统将自动分析情况严重程度并联系相关救援部门</text>
+    </view>
+  </view>
+
+  <!-- 底部返回按钮 -->
+  <view class="footer">
+    <button class="back-home-btn" bindtap="goBackToMap">返回主页</button>
+  </view>
+</view>

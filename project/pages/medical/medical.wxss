@@ -1,0 +1,286 @@
+/* 医疗援助页面容器 */
+.medical-container {
+  min-height: 100vh;
+  width: 100vw;
+  background: #f5f5f5;
+  overflow-y: auto;
+}
+
+/* 顶部导航 */
+.header {
+  display: flex;
+  align-items: center;
+  padding: 20px;
+  background: white;
+  border-bottom: 1px solid #e0e0e0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.back-btn {
+  font-size: 18px;
+  color: #667eea;
+  font-weight: bold;
+  margin-right: 20px;
+}
+
+.header-title {
+  flex: 1;
+  text-align: center;
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+}
+
+/* 紧急情况提示 */
+.emergency-alert {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #f44336, #e57373);
+  color: white;
+  margin: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(244, 67, 54, 0.3);
+}
+
+.alert-icon {
+  font-size: 24px;
+  margin-right: 10px;
+}
+
+.alert-text {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+/* 通用区域样式 */
+.quick-call-section,
+.hospital-section,
+.contact-section,
+.first-aid-section {
+  margin: 20px;
+  background: white;
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20px;
+  border-left: 4px solid #f44336;
+  padding-left: 15px;
+}
+
+/* 快速拨号按钮 */
+.call-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.emergency-call-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 10px;
+  background: linear-gradient(135deg, #f44336, #e57373);
+  color: white;
+  border-radius: 15px;
+  border: none;
+  box-shadow: 0 4px 15px rgba(244, 67, 54, 0.3);
+}
+
+.call-icon {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.call-text {
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.call-number {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+/* 医院列表 */
+.hospital-scroll {
+  width: 100%;
+  white-space: nowrap;
+}
+
+.hospital-list {
+  display: flex;
+  gap: 15px;
+  padding: 10px 0;
+}
+
+.hospital-card {
+  min-width: 280px;
+  background: #f8f9fa;
+  border-radius: 15px;
+  padding: 15px;
+  border: 1px solid #e0e0e0;
+}
+
+.hospital-info {
+  margin-bottom: 15px;
+}
+
+.hospital-name {
+  font-size: 16px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.hospital-address {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 5px;
+  line-height: 1.4;
+}
+
+.hospital-distance {
+  font-size: 12px;
+  color: #f44336;
+  font-weight: bold;
+}
+
+.hospital-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.action-btn {
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: 20px;
+  border: none;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.call-btn {
+  background: #4caf50;
+  color: white;
+}
+
+.navigate-btn {
+  background: #2196f3;
+  color: white;
+}
+
+/* 紧急联系人 */
+.contact-list {
+  margin-bottom: 20px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.contact-info {
+  flex: 1;
+}
+
+.contact-name {
+  font-size: 16px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 3px;
+}
+
+.contact-relation {
+  font-size: 14px;
+  color: #666;
+}
+
+.call-contact-btn {
+  padding: 8px 20px;
+  background: #4caf50;
+  color: white;
+  border-radius: 20px;
+  border: none;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.add-contact-btn {
+  width: 100%;
+  height: 45px;
+  background: #f0f0f0;
+  color: #666;
+  border-radius: 25px;
+  border: 2px dashed #ccc;
+  font-size: 14px;
+}
+
+/* 急救知识 */
+.first-aid-list {
+  margin-bottom: 20px;
+}
+
+.first-aid-item {
+  display: flex;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.tip-icon {
+  font-size: 24px;
+  margin-right: 15px;
+}
+
+.tip-content {
+  flex: 1;
+}
+
+.tip-title {
+  font-size: 16px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 3px;
+}
+
+.tip-desc {
+  font-size: 14px;
+  color: #666;
+}
+
+.tip-arrow {
+  font-size: 16px;
+  color: #ccc;
+}
+
+/* 底部按钮 */
+.footer {
+  padding: 20px;
+  background: white;
+  border-top: 1px solid #e0e0e0;
+}
+
+.back-home-btn {
+  width: 100%;
+  height: 50px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 25px;
+  border: none;
+  font-size: 16px;
+  font-weight: bold;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}

@@ -1,0 +1,187 @@
+<view class="container">
+  <view class="header">
+    <text class="title">风险预测输入</text>
+    <text class="subtitle">请填写以下信息以获取评估</text>
+  </view>
+
+  <scroll-view class="form-area" scroll-y="true">
+
+    <view class="card">
+      <view class="card-title">👤 人员信息</view>
+
+      <view class="form-item">
+        <text class="label">性别</text>
+        <radio-group class="radio-group" bindchange="onGenderChange">
+          <label class="radio {{formData.gender == 1 ? 'checked' : ''}}">
+            <radio value="1" checked="{{formData.gender == 1}}"/>男
+          </label>
+          <label class="radio {{formData.gender == 2 ? 'checked' : ''}}">
+            <radio value="2" checked="{{formData.gender == 2}}"/>女
+          </label>
+        </radio-group>
+      </view>
+
+      <view class="form-item">
+        <text class="label">年龄段</text>
+        <picker mode="selector" range="{{ageOptions}}" range-key="label" bindchange="onPickerChange" data-key="age">
+          <view class="picker">
+            {{ageOptions[indices.age].label}}
+          </view>
+        </picker>
+      </view>
+
+      <view class="form-item">
+        <text class="label">是否涉及酒精</text>
+        <switch checked="{{formData.alcohol == 1}}" color="#fa5151" bindchange="onSwitchChange" data-key="alcohol"/>
+        <text class="status">{{formData.alcohol == 1 ? '是' : '否'}}</text>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">🚗 车辆信息</view>
+
+      <view class="form-item">
+        <text class="label">车辆类型</text>
+        <picker mode="selector" range="{{vehicleOptions}}" range-key="label" bindchange="onPickerChange" data-key="body_typ">
+          <view class="picker">
+            {{vehicleOptions[indices.body_typ].label}}
+          </view>
+        </picker>
+      </view>
+
+      <view class="form-item">
+        <text class="label">车辆车龄</text>
+        <picker mode="selector" range="{{vehicleAgeOptions}}" range-key="label" bindchange="onPickerChange" data-key="mod_year">
+          <view class="picker">
+            {{vehicleAgeOptions[indices.mod_year].label}}
+          </view>
+        </picker>
+      </view>
+
+      <view class="form-item">
+        <text class="label">使用安全带</text>
+        <switch checked="{{formData.restraint == 0}}" color="#07c160" bindchange="onSeatbeltChange"/>
+        <text class="status">{{formData.restraint == 0 ? '已系' : '未系'}}</text>
+      </view>
+
+      <view class="form-item">
+        <text class="label">是否侧翻</text>
+        <switch checked="{{formData.rollover == 1}}" color="#fa5151" bindchange="onSwitchChange" data-key="rollover"/>
+        <text class="status">{{formData.rollover == 1 ? '是' : '否'}}</text>
+      </view>
+
+      <view class="form-item">
+        <text class="label">是否超速</text>
+        <switch checked="{{formData.speedrel == 1}}" color="#fa5151" bindchange="onSwitchChange" data-key="speedrel"/>
+        <text class="status">{{formData.speedrel == 1 ? '是' : '否'}}</text>
+      </view>
+
+      <view class="form-item">
+        <text class="label">碰撞类型</text>
+        <picker mode="selector" range="{{collOptions}}" range-key="label" bindchange="onPickerChange" data-key="man_coll">
+          <view class="picker">
+            {{collOptions[indices.man_coll].label}}
+          </view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">🛣️ 道路与环境</view>
+
+      <view class="form-item">
+        <text class="label">所在区域</text>
+        <radio-group class="radio-group" bindchange="updateData" data-key="urbanicity">
+          <label class="radio {{formData.urbanicity == 1 ? 'checked' : ''}}">
+            <radio value="1" checked="{{formData.urbanicity == 1}}"/>城市
+          </label>
+          <label class="radio {{formData.urbanicity == 2 ? 'checked' : ''}}">
+            <radio value="2" checked="{{formData.urbanicity == 2}}"/>乡村
+          </label>
+        </radio-group>
+      </view>
+
+      <view class="form-item">
+        <text class="label">是否高速</text>
+        <switch checked="{{formData.int_hwy == 1}}" color="#fa5151" bindchange="onSwitchChange" data-key="int_hwy"/>
+        <text class="status">{{formData.int_hwy == 1 ? '是' : '否'}}</text>
+      </view>
+
+      <view class="form-item">
+        <text class="label">路段限速</text>
+        <picker mode="selector" range="{{speedLimitOptions}}" range-key="label" bindchange="onPickerChange" data-key="vspd_lim">
+          <view class="picker">
+            {{speedLimitOptions[indices.vspd_lim].label}}
+          </view>
+        </picker>
+      </view>
+
+      <view class="form-item">
+        <text class="label">车道数量</text>
+        <picker mode="selector" range="{{laneOptions}}" range-key="label" bindchange="onPickerChange" data-key="vnum_lan">
+          <view class="picker">
+            {{laneOptions[indices.vnum_lan].label}}
+          </view>
+        </picker>
+      </view>
+
+      <view class="form-item">
+        <text class="label">交通管制设备</text>
+        <switch checked="{{formData.vtrafcon == 1}}" color="#2b2b2b" bindchange="onSwitchChange" data-key="vtrafcon"/>
+        <text class="status">{{formData.vtrafcon == 1 ? '有' : '无'}}</text>
+      </view>
+
+      <view class="form-item">
+        <text class="label">施工区域</text>
+        <switch checked="{{formData.wrk_zone == 1}}" color="#fa5151" bindchange="onSwitchChange" data-key="wrk_zone"/>
+        <text class="status">{{formData.wrk_zone == 1 ? '是' : '否'}}</text>
+      </view>
+
+      <view class="form-item">
+        <text class="label">光照条件</text>
+        <picker mode="selector" range="{{lightOptions}}" range-key="label" bindchange="onPickerChange" data-key="lgt_cond">
+          <view class="picker">
+            {{lightOptions[indices.lgt_cond].label}}
+          </view>
+        </picker>
+      </view>
+
+      <view class="form-item">
+        <text class="label">天气状况</text>
+        <picker mode="selector" range="{{weatherOptions}}" range-key="label" bindchange="onPickerChange" data-key="weather">
+          <view class="picker">
+            {{weatherOptions[indices.weather].label}}
+          </view>
+        </picker>
+      </view>
+
+      <view class="form-item">
+        <text class="label">时间段</text>
+        <picker mode="selector" range="{{hourOptions}}" range-key="label" bindchange="onPickerChange" data-key="hour">
+          <view class="picker">
+            {{hourOptions[indices.hour].label}}
+          </view>
+        </picker>
+      </view>
+
+      <view class="form-item">
+        <text class="label">季节</text>
+        <picker mode="selector" range="{{seasonOptions}}" range-key="label" bindchange="onPickerChange" data-key="month">
+          <view class="picker">
+            {{seasonOptions[indices.month].label}}
+          </view>
+        </picker>
+      </view>
+
+      <view class="form-item">
+        <text class="label">是否工作日</text>
+        <switch checked="{{isWorkday}}" color="#2b2b2b" bindchange="onWorkdayChange"/>
+        <text class="status">{{isWorkday ? '是' : '否'}}</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="footer">
+    <button class="submit-btn" bindtap="submitPredict">开始预测</button>
+  </view>
+</view>

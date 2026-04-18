@@ -1,0 +1,337 @@
+/* 帮助说明页样式 */
+.help-container {
+  min-height: 100vh;
+  background: var(--background-color);
+}
+
+/* 顶部导航 - 使用全局样式 */
+
+/* 帮助内容 */
+.help-content {
+  flex: 1;
+  padding: 0 16px 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.help-card {
+  background: white;
+  border-radius: var(--border-radius);
+  padding: 10px;
+  margin: 16px 0;
+  box-shadow: var(--shadow);
+  border: 1px solid #f1f5f9;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.card-icon {
+  font-size: 24px;
+  margin-right: 12px;
+}
+
+.card-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.description {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* 功能特性列表 */
+.feature-list {
+  display: flex;
+  justify-content: space-around;
+  gap: 16px;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.feature-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.feature-icon {
+  font-size: 24px;
+}
+
+.feature-text {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* 使用指南步骤 */
+.guide-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 0px;
+  padding: 12px;
+  background: #f8fafc;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.step-number {
+  width: 32px;
+  height: 32px;
+  background: var(--primary-color);
+  color: white;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.step-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.step-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.step-desc {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* 风险等级说明 */
+.risk-level-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0px;
+  padding: 12px;
+  background: #f8fafc;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  margin-bottom: 8px;
+}
+
+.risk-indicator {
+  width: 16px;
+  height: 16px;
+  border-radius: 8px;
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.risk-indicator.low {
+  background: var(--success-color);
+}
+
+.risk-indicator.medium {
+  background: var(--warning-color);
+}
+
+.risk-indicator.high {
+  background: var(--danger-color);
+}
+
+.risk-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.risk-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.risk-desc {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.risk-suggestion {
+  font-size: 12px;
+  color: var(--primary-color);
+  background: rgba(14, 165, 233, 0.1);
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+/* 影响因素分类 */
+.factor-category {
+  margin-bottom: 20px;
+}
+
+.category-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+  padding-left: 8px;
+  border-left: 3px solid var(--primary-color);
+}
+
+.factor-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 16px;
+}
+
+.factor-item {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* 安全建议 */
+.suggestion-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  background: rgba(14, 165, 233, 0.05);
+  border-radius: 12px;
+  border-left: 4px solid var(--primary-color);
+  margin-bottom: 8px;
+}
+
+.suggestion-icon {
+  font-size: 18px;
+  margin-top: 2px;
+}
+
+.suggestion-text {
+  font-size: 14px;
+  color: var(--text-primary);
+  line-height: 1.5;
+  flex: 1;
+}
+
+/* 免责声明卡片 */
+.disclaimer-card {
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+  border-radius: var(--border-radius);
+  padding: 20px;
+  margin: 16px 0;
+}
+
+.disclaimer-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.disclaimer-icon {
+  font-size: 20px;
+}
+
+.disclaimer-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--warning-color);
+}
+
+.disclaimer-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.disclaimer-text {
+  font-size: 13px;
+  color: var(--warning-color);
+  line-height: 1.5;
+}
+
+/* 联系方式 */
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: #f8fafc;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  margin-bottom: 12px;
+}
+
+.contact-icon {
+  font-size: 20px;
+  width: 24px;
+  text-align: center;
+}
+
+.contact-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.contact-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.contact-value {
+  font-size: 14px;
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+.contact-value:active {
+  opacity: 0.7;
+}
+
+/* 响应式设计 */
+@media (max-width: 375px) {
+  .feature-list {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .guide-step {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .step-number {
+    align-self: center;
+  }
+}

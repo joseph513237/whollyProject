@@ -1,0 +1,84 @@
+<!-- 作业区追尾事故严重程度预警助手 - 登录界面 -->
+<view class="login-container">
+  <!-- 背景装饰 -->
+  <view class="background-decoration">
+    <view class="geometric-shape shape-1"></view>
+    <view class="geometric-shape shape-2"></view>
+    <view class="geometric-shape shape-3"></view>
+  </view>
+
+  <!-- 顶部区域 -->
+  <view class="header-section">
+    <!-- 应用Logo -->
+    <view class="logo-container">
+      <view class="app-logo">
+        <image class="app-logo-image" src="/image/car.png" mode="aspectFit"></image>
+      </view>
+      <text class="app-title">作业区追尾事故预警助手</text>
+    </view>
+
+    <!-- 插画装饰 -->
+    <view class="illustration-container">
+      <view class="road-illustration">
+        <view class="road-line"></view>
+        <view class="car-element">🚙</view>
+        <view class="traffic-light">🚦</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 登录表单区域 -->
+  <view class="form-container">
+    <view class="login-card">
+      <!-- 手机号输入框 -->
+      <view class="input-wrapper">
+        <view class="input-icon">📱</view>
+        <input 
+          class="form-input" 
+          type="number"
+          placeholder="请输入手机号/微信号" 
+          value="{{phoneNumber}}" 
+          bindinput="onPhoneInput"
+          maxlength="11" />
+      </view>
+
+      <!-- 密码输入框 -->
+      <view class="input-wrapper">
+        <view class="input-icon">🔒</view>
+        <input 
+          class="form-input" 
+          type="{{showPassword ? 'text' : 'password'}}"
+          placeholder="请输入密码" 
+          value="{{password}}" 
+          bindinput="onPasswordInput" />
+        <view class="password-toggle" bindtap="togglePassword">
+          <text class="toggle-icon">{{showPassword ? '👁️' : '👁️‍🗨️'}}</text>
+        </view>
+      </view>
+
+      <!-- 立即进入按钮 -->
+      <button class="login-btn" bindtap="handleLogin">
+        <text class="btn-text">立即进入</text>
+        <view class="ripple-effect"></view>
+      </button>
+
+      <!-- 注册链接 -->
+      <view class="register-link">
+        <text class="register-text">还没有账号？</text>
+        <text class="register-link-text" bindtap="goToRegister">立即注册</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部区域 -->
+  <view class="footer-section">
+    <!-- 微信一键登录 -->
+    <button class="wechat-login-btn" bindtap="wechatLogin">
+      <text class="wechat-icon">💬</text>
+      <text class="wechat-text">微信一键登录</text>
+    </button>
+
+    <!-- 版权信息 -->
+    <text class="copyright">© 2025 智慧交通助手</text>
+  </view>
+</view>

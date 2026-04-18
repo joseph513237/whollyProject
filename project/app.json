@@ -1,0 +1,30 @@
+{
+    "pages": [
+        "pages/login/login",
+        "pages/index/index",
+        "pages/risk-input/risk-input",
+        "pages/risk-result/risk-result",
+        "pages/history/history",
+        "pages/settings/settings",
+        "pages/help/help",
+        "pages/register/register",
+        "pages/map/map",
+        "pages/medical/medical",
+        "pages/emergency/emergency"
+    ],
+    "window": {
+        "backgroundTextStyle": "light",
+        "navigationBarBackgroundColor": "#0ea5e9",
+        "navigationBarTitleText": "作业区追尾事故严重程度预警助手",
+        "navigationBarTextStyle": "white"
+    },
+    "permission": {
+        "scope.userLocation": {
+            "desc": "您的位置信息将用于提供更准确的交通事故风险评估服务"
+        }
+    },
+    "requiredPrivateInfos": ["getLocation"],
+    "style": "v2",
+    "sitemapLocation": "sitemap.json",
+    "lazyCodeLoading": "requiredComponents"
+}

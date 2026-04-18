@@ -1,0 +1,134 @@
+<!-- 设置页面 -->
+<view class="settings-container">
+  <!-- 设置内容 -->
+  <scroll-view class="settings-content" scroll-y="true">
+    
+    <!-- 用户信息卡片 -->
+    <view class="settings-card">
+      <view class="card-header">
+        <text class="card-icon">👤</text>
+        <text class="card-title">用户信息</text>
+      </view>
+      <view class="user-info">
+        <view class="user-avatar">
+          <image wx:if="{{userInfo.avatarUrl}}" class="avatar-image" src="{{userInfo.avatarUrl}}" mode="aspectFill"></image>
+          <text wx:else class="avatar-text">{{userInfo.nickname ? userInfo.nickname.substring(0, 1) : '用'}}</text>
+        </view>
+        <view class="user-details">
+          <text class="user-name">{{userInfo.nickname || userInfo.phoneNumber || '未设置'}}</text>
+          <text class="user-type">{{userInfo.loginType === 'wechat' ? '微信登录' : '账号登录'}}</text>
+        </view>
+        <button class="edit-btn" bindtap="editProfile">
+          <text class="edit-icon">✏️</text>
+        </button>
+      </view>
+    </view>
+
+    <!-- 功能设置 -->
+    <view class="settings-card">
+      <view class="card-header">
+        <text class="card-icon">⚙️</text>
+        <text class="card-title">功能设置</text>
+      </view>
+      
+      <view class="setting-item" bindtap="toggleLocation">
+        <view class="setting-info">
+          <text class="setting-icon">📍</text>
+          <text class="setting-text">位置服务</text>
+        </view>
+        <switch class="setting-switch" checked="{{locationEnabled}}" bindchange="onLocationChange" />
+      </view>
+      
+      <view class="setting-item" bindtap="toggleNotification">
+        <view class="setting-info">
+          <text class="setting-icon">🔔</text>
+          <text class="setting-text">消息通知</text>
+        </view>
+        <switch class="setting-switch" checked="{{notificationEnabled}}" bindchange="onNotificationChange" />
+      </view>
+      
+      <view class="setting-item" bindtap="toggleAutoUpdate">
+        <view class="setting-info">
+          <text class="setting-icon">🔄</text>
+          <text class="setting-text">自动更新数据</text>
+        </view>
+        <switch class="setting-switch" checked="{{autoUpdateEnabled}}" bindchange="onAutoUpdateChange" />
+      </view>
+    </view>
+
+    <!-- 数据管理 -->
+    <view class="settings-card">
+      <view class="card-header">
+        <text class="card-icon">📊</text>
+        <text class="card-title">数据管理</text>
+      </view>
+      
+      <view class="setting-item" bindtap="clearCache">
+        <view class="setting-info">
+          <text class="setting-icon">🗑️</text>
+          <text class="setting-text">清除缓存</text>
+        </view>
+        <text class="setting-arrow">></text>
+      </view>
+      
+      <view class="setting-item" bindtap="exportData">
+        <view class="setting-info">
+          <text class="setting-icon">📤</text>
+          <text class="setting-text">导出数据</text>
+        </view>
+        <text class="setting-arrow">></text>
+      </view>
+      
+      <view class="setting-item" bindtap="viewStorage">
+        <view class="setting-info">
+          <text class="setting-icon">💾</text>
+          <text class="setting-text">存储空间</text>
+        </view>
+        <text class="setting-arrow">></text>
+      </view>
+    </view>
+
+    <!-- 关于应用 -->
+    <view class="settings-card">
+      <view class="card-header">
+        <text class="card-icon">ℹ️</text>
+        <text class="card-title">关于应用</text>
+      </view>
+      
+      <view class="setting-item" bindtap="checkUpdate">
+        <view class="setting-info">
+          <text class="setting-icon">🔄</text>
+          <text class="setting-text">检查更新</text>
+        </view>
+        <view class="setting-right">
+          <text class="version-text">v1.0.0</text>
+          <text class="setting-arrow">></text>
+        </view>
+      </view>
+      
+      <view class="setting-item" bindtap="goHelp">
+        <view class="setting-info">
+          <text class="setting-icon">❓</text>
+          <text class="setting-text">帮助与反馈</text>
+        </view>
+        <text class="setting-arrow">></text>
+      </view>
+      
+      <view class="setting-item" bindtap="goPrivacy">
+        <view class="setting-info">
+          <text class="setting-icon">🔒</text>
+          <text class="setting-text">隐私政策</text>
+        </view>
+        <text class="setting-arrow">></text>
+      </view>
+    </view>
+
+    <!-- 退出登录 -->
+    <view class="logout-section">
+      <button class="logout-btn" bindtap="logout">
+        <text class="logout-icon">🚪</text>
+        <text class="logout-text">退出登录</text>
+      </button>
+    </view>
+  </scroll-view>
+</view>

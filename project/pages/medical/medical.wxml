@@ -1,0 +1,98 @@
+<view class="medical-container">
+  <!-- 顶部导航 -->
+  <view class="header">
+    <text class="back-btn" bindtap="goBack">← 返回</text>
+    <text class="header-title">医疗援助</text>
+  </view>
+
+  <!-- 紧急情况提示 -->
+  <view class="emergency-alert">
+    <view class="alert-icon">🚨</view>
+    <view class="alert-text">如遇紧急情况，请立即拨打急救电话</view>
+  </view>
+
+  <!-- 快速拨号 -->
+  <view class="quick-call-section">
+    <view class="section-title">📞 紧急电话</view>
+    <view class="call-buttons">
+      <button class="emergency-call-btn" bindtap="callEmergency">
+        <text class="call-icon">🚑</text>
+        <text class="call-text">急救中心</text>
+        <text class="call-number">120</text>
+      </button>
+      
+      <button class="emergency-call-btn" bindtap="callPolice">
+        <text class="call-icon">👮</text>
+        <text class="call-text">报警电话</text>
+        <text class="call-number">110</text>
+      </button>
+      
+      <button class="emergency-call-btn" bindtap="callFire">
+        <text class="call-icon">🚒</text>
+        <text class="call-text">消防电话</text>
+        <text class="call-number">119</text>
+      </button>
+      
+      <button class="emergency-call-btn" bindtap="goToQuickAlert">
+        <text class="call-icon">🚨</text>
+        <text class="call-text">快速报警</text>
+        <text class="call-number">AI</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- 附近医院 -->
+  <view class="hospital-section">
+    <view class="section-title">🏥 附近医院</view>
+    <scroll-view class="hospital-scroll" scroll-x="true" show-scrollbar="false">
+      <view class="hospital-list">
+        <view class="hospital-card" wx:for="{{hospitals}}" wx:key="id">
+          <view class="hospital-info">
+            <view class="hospital-name">{{item.name}}</view>
+            <view class="hospital-address">{{item.address}}</view>
+            <view class="hospital-distance">距离您 {{item.distance}}</view>
+          </view>
+          <view class="hospital-actions">
+            <button class="action-btn call-btn" bindtap="callHospital" data-phone="{{item.phone}}">拨打</button>
+            <button class="action-btn navigate-btn" bindtap="navigateToHospital" data-hospital="{{item}}">导航</button>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 紧急联系人 -->
+  <view class="contact-section">
+    <view class="section-title">👥 紧急联系人</view>
+    <view class="contact-list">
+      <view class="contact-item" wx:for="{{emergencyContacts}}" wx:key="id">
+        <view class="contact-info">
+          <view class="contact-name">{{item.name}}</view>
+          <view class="contact-relation">{{item.relation}}</view>
+        </view>
+        <button class="call-contact-btn" bindtap="callContact" data-phone="{{item.phone}}">拨打</button>
+      </view>
+    </view>
+    <button class="add-contact-btn" bindtap="addEmergencyContact">+ 添加紧急联系人</button>
+  </view>
+
+  <!-- 急救知识 -->
+  <view class="first-aid-section">
+    <view class="section-title">🩹 急救知识</view>
+    <view class="first-aid-list">
+      <view class="first-aid-item" wx:for="{{firstAidTips}}" wx:key="id" bindtap="showFirstAidDetail" data-tip="{{item}}">
+        <view class="tip-icon">{{item.icon}}</view>
+        <view class="tip-content">
+          <view class="tip-title">{{item.title}}</view>
+          <view class="tip-desc">{{item.description}}</view>
+        </view>
+        <text class="tip-arrow">></text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部返回按钮 -->
+  <view class="footer">
+    <button class="back-home-btn" bindtap="goBackToMap">返回主页</button>
+  </view>
+</view>

@@ -1,0 +1,176 @@
+/* pages/risk-input/risk-input.wxss */
+page {
+  background-color: #f7f8fa;
+  height: 100%;
+  overflow: hidden;
+}
+
+.container {
+  padding: 30rpx;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+/* --- 1. 头部标题优化 (居中) --- */
+.header {
+  margin-bottom: 20rpx;
+  /* 移除原来的 padding-left，改为整体居中 */
+  padding: 10rpx 0;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* 核心：水平居中 */
+  justify-content: center;
+}
+
+.title {
+  font-size: 44rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 12rpx;
+  text-align: center; /* 文字居中 */
+}
+
+.subtitle {
+  font-size: 26rpx;
+  color: #999;
+  text-align: center; /* 文字居中 */
+}
+
+/* --- 中间表单区域 --- */
+.form-area {
+  flex: 1;
+  height: 0;
+  padding-bottom: 160rpx;
+  /* 隐藏滚动条 (美观) */
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 卡片样式 */
+.card {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.03);
+}
+
+.card-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 30rpx;
+  display: flex;
+  align-items: center;
+  border-left: 8rpx solid #2b2b2b;
+  padding-left: 16rpx;
+}
+
+/* 表单行 */
+.form-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+  min-height: 60rpx;
+}
+
+.form-item:last-child {
+  border-bottom: none;
+}
+
+.label {
+  font-size: 30rpx;
+  color: #555;
+  flex: 1;
+}
+
+.picker {
+  font-size: 30rpx;
+  color: #333;
+  font-weight: 500;
+  text-align: right;
+  min-width: 200rpx;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.picker::after {
+  content: "▼";
+  font-size: 20rpx;
+  color: #ccc;
+  margin-left: 10rpx;
+}
+
+.status {
+  font-size: 26rpx;
+  color: #888;
+  margin-left: 20rpx;
+  min-width: 120rpx;
+  text-align: right;
+}
+
+/* 单选框 */
+.radio-group {
+  display: flex;
+  gap: 30rpx;
+}
+
+.radio {
+  display: flex;
+  align-items: center;
+  font-size: 28rpx;
+  color: #666;
+}
+
+.radio.checked {
+  color: #2b2b2b;
+  font-weight: bold;
+}
+
+switch {
+  transform: scale(0.9);
+}
+
+/* --- 2. 底部按钮优化 (居中) --- */
+.footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #fff;
+  /* 增加内边距的均衡性 */
+  padding: 20rpx 40rpx;
+  padding-bottom: calc(20rpx + constant(safe-area-inset-bottom));
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.05);
+  z-index: 99;
+  box-sizing: border-box; /* 关键：防止padding撑破宽度 */
+  display: flex;
+  justify-content: center; /* 容器内居中 */
+}
+
+.submit-btn {
+  background: #2b2b2b;
+  color: #fff;
+  border-radius: 50rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  height: 88rpx;
+  /* 使用 Flex 确保文字在按钮内绝对居中 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%; /* 占满 footer 的 padding 内部 */
+  box-shadow: 0 8rpx 20rpx rgba(43, 43, 43, 0.3);
+}
+
+.submit-btn:active {
+  opacity: 0.9;
+  transform: scale(0.98);
+}

@@ -1,0 +1,41 @@
+<view class="map-container">
+  <!-- 顶部状态栏 -->
+  <view class="status-bar">
+    <view class="location-info">
+      <text class="location-icon">📍</text>
+      <text class="location-text">{{locationName || '正在获取位置...'}}</text>
+    </view>
+    <view class="time-info">
+      <text class="time-text">{{currentTime}}</text>
+    </view>
+  </view>
+
+  <!-- 地图 -->
+  <map
+    id="map"
+    longitude="{{longitude}}"
+    latitude="{{latitude}}"
+    scale="16"
+    show-location="{{showCurrentLocation}}"
+    markers="{{markers}}"
+    style="width: 100%; height: 60vh;"
+  ></map>
+
+  <!-- 功能按钮区域 -->
+  <view class="function-buttons">
+    <button class="func-btn current-location-btn" bindtap="getCurrentLocation">
+      <text class="btn-icon">📍</text>
+      <text class="btn-text">当前位置</text>
+    </button>
+    
+    <button class="func-btn help-btn" bindtap="goToHelp">
+      <text class="btn-icon">❓</text>
+      <text class="btn-text">帮助</text>
+    </button>
+    
+    <button class="func-btn medical-btn" bindtap="goToMedical">
+      <text class="btn-icon">🚨</text>
+      <text class="btn-text">快速报警</text>
+    </button>
+  </view>
+</view>
